@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Brand Positioning Lab · Simulador evaluativo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--bg:#f4f0e8;--paper:#fffdf8;--ink:#172226;--muted:#6d797d;--petrol:#164e57;--petrol2:#10383f;--coral:#e8754f;--gold:#d7a94b;--sage:#6f9278;--danger:#b94f4f;--line:#ddd3c6;--soft:#eee7dc;--shadow:0 22px 60px rgba(25,36,40,.12);--r:26px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#f8f4ed,#efe8dd);color:var(--ink)}button,input{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.side{height:100vh;position:sticky;top:0;padding:26px 22px;background:var(--petrol2);color:#fff;display:flex;flex-direction:column}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#e8bd67}.side h1{font-size:28px;line-height:1.02;margin:10px 0 22px}.student{padding:15px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.06);font-size:14px}.student small{display:block;color:#bfd0d2;margin-bottom:4px}.steps{margin-top:22px;display:grid;gap:7px}.step{padding:9px 10px;border-radius:12px;color:#b9c9cc;font-size:13px}.step.active{background:var(--coral);color:#fff}.step.done{color:#f0c97b}.progress{margin-top:auto}.track{height:8px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden}.track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--coral),#f1bb66);transition:.25s}.main{padding:28px;min-width:0}.screen{display:none}.screen.active{display:block;animation:in .28s ease}@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.panel{max-width:1120px;margin:0 auto;background:rgba(255,253,248,.94);border:1px solid rgba(23,34,38,.08);border-radius:var(--r);box-shadow:var(--shadow);padding:32px}.hero{min-height:calc(100vh - 56px);place-items:center}.screen.hero{display:none}.screen.hero.active{display:grid}.kicker{text-transform:uppercase;letter-spacing:.15em;color:var(--petrol);font-weight:700;font-size:12px}.title{font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.045em;margin:12px 0 14px;font-weight:720}.subtitle{max-width:780px;font-size:20px;line-height:1.5;color:#49575c}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.form input{padding:15px 16px;border:1px solid var(--line);border-radius:15px;background:#fff}.btnrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}.btn{border:0;border-radius:999px;padding:13px 20px;background:var(--petrol);color:#fff;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.97)}.btn.secondary{background:var(--soft);color:var(--ink)}.btn.coral{background:var(--coral)}.head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:20px}.head h2{font-size:42px;letter-spacing:-.03em;line-height:1.02;margin:4px 0}.head p{max-width:690px;color:var(--muted);font-size:17px;line-height:1.5}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.card,.option{border:1px solid var(--line);border-radius:20px;background:#fffdf9;padding:18px}.card h3,.option h3{margin:0 0 7px;font-size:20px}.card p,.option p{margin:0;color:var(--muted);line-height:1.45}.metric{font-size:38px;color:var(--coral);font-weight:720}.option{cursor:pointer;transition:.16s}.option:hover{border-color:#bda996;transform:translateY(-1px)}.option.selected{border-color:var(--petrol);background:#eef6f4;box-shadow:inset 0 0 0 1px var(--petrol)}.option.disabled{opacity:.55;cursor:default}.tag{display:inline-block;border:1px solid var(--line);background:var(--soft);padding:7px 10px;border-radius:999px;font-size:12px;margin:3px 5px 3px 0;color:#536066}.feedback{display:none;margin-top:16px;padding:15px 17px;border-radius:15px;border-left:4px solid var(--petrol);background:#eef6f4;color:#344449;line-height:1.5}.feedback.good{display:block;border-left-color:var(--sage);background:#f0f6ef}.feedback.warn{display:block;border-left-color:var(--coral);background:#fff2eb}.feedback.bad{display:block;border-left-color:var(--danger);background:#fff0ef}.axisControls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.axisControls select{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.mapgrid{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}.map{position:relative;min-height:500px;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden}.map:before,.map:after{content:"";position:absolute;background:#d9d0c3}.map:before{left:50%;top:9%;bottom:9%;width:1px}.map:after{top:50%;left:8%;right:8%;height:1px}.axislabel{position:absolute;z-index:3;background:#fffaf3;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:12px;color:#667378}.xl{left:14px;top:50%;transform:translateY(-50%)}.xr{right:14px;top:50%;transform:translateY(-50%)}.yt{top:14px;left:50%;transform:translateX(-50%)}.yb{bottom:14px;left:50%;transform:translateX(-50%)}.dot{position:absolute;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--petrol);color:#fff;font-weight:800;font-size:12px;box-shadow:0 10px 25px rgba(22,78,87,.2)}.dot.nova{background:var(--coral);width:62px;height:62px}.dataRow{padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:8px;font-size:13px}.scoreline{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;margin:10px 0}.scoreline .bar{height:10px;border-radius:99px;background:#e8dfd2;overflow:hidden}.scoreline .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sage))}.resultHero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;padding-bottom:20px;border-bottom:1px solid var(--line)}.score{font-size:68px;line-height:1;color:var(--petrol);font-weight:760}.rubric{display:grid;gap:10px}.rubric div{padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:#fff}.rubric b{color:var(--petrol)}.certificate{background:#fff;border:10px solid #eee4d4;outline:2px solid var(--petrol);padding:40px;text-align:center;max-width:900px;margin:auto}.certificate h2{font-size:44px;color:var(--petrol);margin:8px 0}.certificate .name{font-family:Georgia,serif;font-size:48px;margin:22px 0}.small{font-size:13px;color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;display:none;background:#122f35;color:#fff;padding:14px 17px;border-radius:14px;box-shadow:var(--shadow);z-index:30;max-width:340px}.toast.show{display:block}.quiz-note{padding:14px;border-radius:15px;background:#f5efe5;border:1px solid var(--line);margin-top:12px}.locked{opacity:.65}.locked .btn{pointer-events:none}.counter{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.steps{display:none}.main{padding:14px}.panel{padding:22px}.g2,.g3,.form,.axisControls,.mapgrid{grid-template-columns:1fr}.head{display:block}.head h2{font-size:34px}.map{min-height:410px}.scoreline{grid-template-columns:110px 1fr 50px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="eyebrow">Simulador evaluativo</div>
+  <h1>Brand Positioning Lab</h1>
+  <div class="student"><small>Participante</small><div id="studentName">Sin registrar</div><small id="studentLevel">Proceso no iniciado</small></div>
+  <div id="steps" class="steps"></div>
+  <div class="progress"><small>Progreso</small><div class="track"><span id="progressBar"></span></div><small id="progressText">0%</small></div>
+</aside>
+<main class="main">
+
+<section class="screen active hero" data-title="Inicio">
+<div class="panel">
+  <div class="kicker">Experiencia de estrategia de marca</div>
+  <h1 class="title">No memorices el mapa.<br>Aprende a tomar decisiones.</h1>
+  <p class="subtitle">Analizarás un mercado, elegirás variables, construirás un mapa perceptual, tomarás decisiones de branding y recibirás un diagnóstico final comparando lo que hiciste con la lógica estratégica correcta.</p>
+  <div class="form"><input id="firstName" placeholder="Nombre" autocomplete="off"><input id="lastName" placeholder="Apellido" autocomplete="off"><input id="courseName" placeholder="Curso o grupo (opcional)"></div>
+  <div class="btnrow"><span class="small">Tu progreso y respuestas se evaluarán durante la experiencia.</span><button class="btn coral" id="startBtn">Iniciar simulación</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Brief">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 01</div><h2>Lee el mercado antes de opinar.</h2></div><p>Serás consultor de <b>NOVA Billiards Club</b>. La marca quiere entrar a una ciudad donde ya existen ofertas tradicionales, sociales y profesionales.</p></div>
+ <div class="grid g2">
+  <div class="card"><div class="kicker">La marca</div><h3>NOVA Billiards Club</h3><p>Mesas profesionales, reserva digital, ambiente contemporáneo, servicio en mesa y precios superiores al promedio.</p><div style="margin-top:12px"><span class="tag">Adultos 25–45</span><span class="tag">Experiencia social</span><span class="tag">Nivel profesional</span></div></div>
+  <div class="card"><div class="kicker">Problema</div><h3>“Queremos ser premium”.</h3><p>La dirección cree que un logo elegante y un precio alto serán suficientes. Tu reto es determinar si esa idea tiene sustento en el mercado.</p></div>
+ </div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn nextBtn">Analizar consumidores</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Consumidor">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 02</div><h2>¿Qué mueve la elección?</h2></div><p>Una encuesta a 120 consumidores identificó los elementos que más influyen al escoger un billar. Selecciona <b>cuatro variables</b> que llevarías al análisis competitivo.</p></div>
+ <div class="grid g3" style="margin-bottom:16px">
+  <div class="card"><div class="metric">72%</div><p>calidad de las mesas</p></div><div class="card"><div class="metric">64%</div><p>ambiente y comodidad</p></div><div class="card"><div class="metric">58%</div><p>precio percibido</p></div><div class="card"><div class="metric">51%</div><p>seguridad</p></div><div class="card"><div class="metric">47%</div><p>nivel profesional</p></div><div class="card"><div class="metric">39%</div><p>bebidas y alimentos</p></div>
+ </div>
+ <div id="variableOptions" class="grid g3"></div>
+ <div id="variableCount" class="counter" style="margin-top:10px">0 de 4 seleccionadas</div>
+ <div id="variableFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateVariables">Evaluar selección</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Ejes">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 03</div><h2>Convierte variables en ejes útiles.</h2></div><p>Un mapa de posicionamiento funciona cuando sus dos dimensiones son relevantes para el consumidor y, al mismo tiempo, diferencian a las marcas.</p></div>
+ <div class="axisControls">
+  <div class="card"><div class="kicker">Eje X</div><select id="axisX"></select></div>
+  <div class="card"><div class="kicker">Eje Y</div><select id="axisY"></select></div>
+ </div>
+ <div class="quiz-note"><b>Criterio profesional:</b> evita ejes idénticos o casi equivalentes. “Precio alto” y “costoso”, por ejemplo, no generan dos dimensiones reales.</div>
+ <div id="axisFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateAxes">Validar ejes</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Mapa">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 04</div><h2>Lee el mapa perceptual.</h2></div><p>Los puntos representan promedios de percepción del mercado en una escala de 1 a 5. No son la opinión del dueño ni una calificación interna.</p></div>
+ <div class="mapgrid">
+  <div id="map" class="map"><span id="xLeft" class="axislabel xl"></span><span id="xRight" class="axislabel xr"></span><span id="yTop" class="axislabel yt"></span><span id="yBottom" class="axislabel yb"></span></div>
+  <div><div class="card"><div class="kicker">Datos de percepción</div><div id="perceptionData" style="margin-top:12px"></div></div><div class="quiz-note">Pregunta clave: ¿qué marca está más cerca de NOVA y cuál ocupa una posición claramente distinta?</div></div>
+ </div>
+ <div id="mapQuestion" class="grid g3" style="margin-top:16px"></div>
+ <div id="mapFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateMap">Evaluar lectura</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Oportunidad">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 05</div><h2>Un espacio vacío no siempre es una oportunidad.</h2></div><p>El mapa puede revelar zonas poco ocupadas. Tu tarea es interpretar qué significa estratégicamente.</p></div>
+ <div id="spaceOptions" class="grid g2">
+  <div class="option" data-space="empty"><h3>“Está vacío, debemos entrar.”</h3><p>Si no hay competidores, necesariamente existe una oportunidad.</p></div>
+  <div class="option" data-space="validate"><h3>“Hay que validar la demanda.”</h3><p>Un espacio poco ocupado puede ser una oportunidad solo si el consumidor valora esa propuesta y la empresa puede sostenerla.</p></div>
+  <div class="option" data-space="copy"><h3>“Copiemos al líder.”</h3><p>La mejor opción es ubicarse exactamente donde está la marca mejor posicionada.</p></div>
+  <div class="option" data-space="ignore"><h3>“El mapa no sirve para decidir.”</h3><p>Solo debe utilizarse como una gráfica descriptiva.</p></div>
+ </div>
+ <div id="spaceFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateSpace">Evaluar decisión</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Branding">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 06</div><h2>Diseña señales coherentes.</h2></div><p>NOVA quiere proyectar una posición profesional-premium. Elige una decisión en cada categoría. Luego veremos si tu branding apoya esa intención.</p></div>
+ <div class="grid g3" id="brandingGroups"></div>
+ <div id="brandingFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateBranding">Evaluar branding</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Coherencia">
+<div class="panel">
+ <div class="head"><div><div class="kicker">Misión 07</div><h2>La marca promete. La experiencia confirma.</h2></div><p>Después de un mes piloto, NOVA obtiene estas valoraciones. Elige la interpretación más coherente con los datos.</p></div>
+ <div id="coherenceRows"></div>
+ <div id="coherenceOptions" class="grid g2" style="margin-top:18px">
+  <div class="option" data-coherence="premium"><h3>Premium consolidado</h3><p>El precio alto y el logo elegante bastan para confirmar el posicionamiento.</p></div>
+  <div class="option" data-coherence="overpriced"><h3>Profesional, pero todavía sobrevalorado</h3><p>El producto es fuerte, aunque servicio, instalaciones y experiencia aún no sostienen plenamente la promesa premium.</p></div>
+  <div class="option" data-coherence="economic"><h3>Económico y funcional</h3><p>La marca está compitiendo principalmente por bajo precio.</p></div>
+  <div class="option" data-coherence="traditional"><h3>Tradicional</h3><p>La percepción dominante es una experiencia clásica y poco diferenciada.</p></div>
+ </div>
+ <div id="coherenceFeedback" class="feedback"></div>
+ <div class="btnrow"><button class="btn secondary backBtn">Anterior</button><button class="btn" id="evaluateCoherence">Cerrar diagnóstico</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Feedback">
+<div class="panel">
+ <div class="resultHero"><div><div class="kicker">Resultado personalizado</div><h2 style="font-size:40px;margin:6px 0">Tu diagnóstico estratégico</h2><p class="small">La evaluación compara tus decisiones con la lógica correcta del posicionamiento.</p></div><div><div id="finalScore" class="score">0/100</div><div id="levelText" style="text-align:right"></div></div></div>
+ <div id="scoreBreakdown" style="margin:22px 0"></div>
+ <div class="grid g3">
+  <div><div class="kicker">Lo que hiciste bien</div><div id="goodFeedback" class="rubric" style="margin-top:10px"></div></div>
+  <div><div class="kicker">Lo que debes ajustar</div><div id="improveFeedback" class="rubric" style="margin-top:10px"></div></div>
+  <div><div class="kicker">Lo que realmente es</div><div id="realFeedback" class="rubric" style="margin-top:10px"></div></div>
+ </div>
+ <div class="btnrow"><button class="btn secondary backBtn">Revisar respuesta anterior</button><button class="btn coral" id="goCertificate">Ver certificado</button></div>
+</div>
+</section>
+
+<section class="screen" data-title="Certificado">
+<div class="panel">
+ <div id="certificate" class="certificate">
+  <div class="eyebrow" style="color:var(--coral)">Certificado de finalización</div>
+  <h2>Brand Positioning Lab</h2><p>Se certifica que</p><div id="certName" class="name">—</div><p>completó satisfactoriamente la simulación estratégica de <b>Branding, Posicionamiento y Mapas Perceptuales</b>.</p>
+  <div class="grid g3" style="margin:28px 0"><div><div class="small">Puntaje</div><div id="certScore" style="font-size:30px;color:var(--petrol);font-weight:700"></div></div><div><div class="small">Nivel</div><div id="certLevel" style="font-size:20px;font-weight:700"></div></div><div><div class="small">Código</div><div id="certCode" style="font-size:18px;font-weight:700"></div></div></div>
+  <div id="certDate" class="small"></div>
+ </div>
+ <div class="btnrow"><button class="btn secondary backBtn">Volver al feedback</button><button class="btn coral" id="downloadCertificate">Descargar PDF</button></div>
+ </div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const screens=[...document.querySelectorAll('.screen')];
+const titles=screens.map(s=>s.dataset.title);
+let current=0;
+const state={name:'',vars:[],axisX:'precio',axisY:'experiencia',mapAnswer:null,space:null,branding:{},coherence:null,scores:{variables:0,axes:0,map:0,space:0,branding:0,coherence:0},feedback:{}};
+const variables=[
+ ['Precio percibido','Percepción','strong'],['Calidad de mesas','Oferta','strong'],['Ambiente y comodidad','Experiencia','strong'],['Seguridad','Experiencia','strong'],['Nivel profesional percibido','Percepción','strong'],['Variedad de bebidas','Oferta','medium'],['Edad del cliente','Consumidor','context'],['Número de empleados','Interna','weak'],['Color favorito del dueño','Interna','weak']
+];
+const axes=[
+ ['precio','Económico','Costoso'],['experiencia','Básico','Premium'],['tradicion','Tradicional','Moderno'],['profesional','Recreativo','Profesional'],['servicio','Servicio básico','Personalizado'],['exclusividad','Masivo','Exclusivo'],['innovacion','Convencional','Innovador']
+];
+const brands=[['Zona 8',1.8,2.1,'Z8'],['Black Ball',4.5,4.3,'BB'],['Master Pool',3.0,3.7,'MP'],['Distrito',2.8,4.0,'DB'],['NOVA',4.1,4.6,'NV']];
+const brandingConfig=[
+ {key:'identidad',title:'Identidad visual',opts:[['premium','Sobria, contemporánea y consistente'],['youth','Neón, juvenil y promocional'],['traditional','Clásica y tradicional']]},
+ {key:'tono',title:'Tono de comunicación',opts:[['expert','Experto, seguro y cercano'],['discount','Descuentos permanentes'],['casual','Totalmente informal']]},
+ {key:'experience',title:'Experiencia',opts:[['personal','Reserva, anfitrión y servicio en mesa'],['mass','Alta rotación y autoservicio'],['basic','Servicio básico sin diferenciación']]}
+];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function renderSteps(){$('steps').innerHTML=titles.map((t,i)=>`<div class="step ${i===current?'active':i<current?'done':''}">${String(i+1).padStart(2,'0')} · ${t}</div>`).join('')}
+function showScreen(index){current=Math.max(0,Math.min(index,screens.length-1));screens.forEach((s,i)=>s.classList.toggle('active',i===current));window.scrollTo({top:0,behavior:'smooth'});renderSteps();const pct=Math.round(current/(screens.length-1)*100);$('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'%';if(titles[current]==='Mapa')drawMap();if(titles[current]==='Feedback')buildFinalFeedback();if(titles[current]==='Certificado')buildCertificate();}
+function next(){showScreen(current+1)}function back(){showScreen(current-1)}
+function lockOptions(containerId){[...$(containerId).querySelectorAll('.option')].forEach(x=>x.style.pointerEvents='none')}
+function start(){const n=$('firstName').value.trim(),a=$('lastName').value.trim();if(!n||!a){toast('Ingresa nombre y apellido.');return}state.name=(n+' '+a).toUpperCase();$('studentName').textContent=state.name;$('studentLevel').textContent='Simulación en progreso';next()}
+function renderVariables(){$('variableOptions').innerHTML=variables.map((v,i)=>`<div class="option" data-index="${i}"><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');$('variableOptions').addEventListener('click',e=>{const el=e.target.closest('.option');if(!el)return;const idx=+el.dataset.index;const name=variables[idx][0];if(el.classList.contains('selected')){el.classList.remove('selected');state.vars=state.vars.filter(x=>x!==name)}else{if(state.vars.length>=4){toast('Solo puedes seleccionar cuatro variables.');return}el.classList.add('selected');state.vars.push(name)}$('variableCount').textContent=`${state.vars.length} de 4 seleccionadas`;});}
+function evalVariables(){if(state.vars.length!==4){toast('Debes seleccionar exactamente cuatro variables.');return}let points=0;state.vars.forEach(name=>{const q=variables.find(v=>v[0]===name)[2];points+=q==='strong'?25:q==='medium'?17:q==='context'?10:0});state.scores.variables=Math.min(100,points);const good=state.vars.filter(n=>['Precio percibido','Calidad de mesas','Ambiente y comodidad','Seguridad','Nivel profesional percibido'].includes(n));const weak=state.vars.filter(n=>['Número de empleados','Color favorito del dueño'].includes(n));state.feedback.variables={good,weak};const f=$('variableFeedback');f.className='feedback '+(state.scores.variables>=83?'good':state.scores.variables>=60?'warn':'bad');f.innerHTML=state.scores.variables>=83?'<b>Selección sólida.</b> Priorizaste variables conectadas con la elección y la percepción del consumidor.':'<b>Hay variables que aportan poco al mapa.</b> Contexto e información interna pueden ser útiles, pero no necesariamente explican cómo el cliente diferencia marcas.';f.style.display='block';lockOptions('variableOptions');$('evaluateVariables').textContent='Continuar';$('evaluateVariables').onclick=next;}
+function renderAxes(){['axisX','axisY'].forEach(id=>$(id).innerHTML=axes.map(a=>`<option value="${a[0]}">${a[1]} ↔ ${a[2]}</option>`).join(''));$('axisY').value='experiencia';}
+function evalAxes(){const x=$('axisX').value,y=$('axisY').value;state.axisX=x;state.axisY=y;let score=0,msg='',cls='';if(x===y){score=15;msg='<b>Los ejes repiten la misma dimensión.</b> Un mapa con dos ejes equivalentes pierde capacidad de explicar diferencias.';cls='bad'}else{const excellent=[['precio','experiencia'],['tradicion','profesional'],['exclusividad','servicio'],['precio','profesional'],['tradicion','experiencia']];const ok=excellent.some(pair=>pair.includes(x)&&pair.includes(y));score=ok?100:78;msg=ok?'<b>Buena combinación.</b> Las dimensiones son distintas, comprensibles y pueden separar posiciones competitivas.':'<b>La combinación puede funcionar.</b> Su valor dependerá de que ambas dimensiones sean relevantes y medibles para este mercado.';cls=ok?'good':'warn'}state.scores.axes=score;state.feedback.axes={x,y};const f=$('axisFeedback');f.className='feedback '+cls;f.innerHTML=msg;f.style.display='block';$('axisX').disabled=true;$('axisY').disabled=true;$('evaluateAxes').textContent='Construir mapa';$('evaluateAxes').onclick=next;}
+function axisLabels(){const x=axes.find(a=>a[0]===state.axisX)||axes[0],y=axes.find(a=>a[0]===state.axisY)||axes[1];$('xLeft').textContent=x[1];$('xRight').textContent=x[2];$('yBottom').textContent=y[1];$('yTop').textContent=y[2];}
+function drawMap(){axisLabels();document.querySelectorAll('#map .dot').forEach(d=>d.remove());brands.forEach(b=>{const d=document.createElement('div');d.className='dot '+(b[0]==='NOVA'?'nova':'');d.textContent=b[3];d.title=b[0];d.style.left=(8+(b[1]-1)/4*84)+'%';d.style.top=(92-(b[2]-1)/4*84)+'%';$('map').appendChild(d)});$('perceptionData').innerHTML=brands.map(b=>`<div class="dataRow"><b>${b[0]}</b><br>X: ${b[1]} · Y: ${b[2]}</div>`).join('');}
+function renderMapQuestion(){const opts=[['black','Black Ball','Está muy cerca de NOVA en ambas dimensiones.'],['zona','Zona 8','Está en una zona opuesta del mapa.'],['master','Master Pool','Comparte parte del nivel alto, pero se aleja en X.']];$('mapQuestion').innerHTML=opts.map(o=>`<div class="option" data-map="${o[0]}"><h3>${o[1]}</h3><p>${o[2]}</p></div>`).join('');$('mapQuestion').addEventListener('click',e=>{const el=e.target.closest('.option');if(!el)return;[...$('mapQuestion').querySelectorAll('.option')].forEach(x=>x.classList.remove('selected'));el.classList.add('selected');state.mapAnswer=el.dataset.map;});}
+function evalMap(){if(!state.mapAnswer){toast('Selecciona una interpretación.');return}state.scores.map=state.mapAnswer==='black'?100:state.mapAnswer==='master'?65:35;const f=$('mapFeedback');f.className='feedback '+(state.scores.map===100?'good':state.scores.map>=60?'warn':'bad');f.innerHTML=state.mapAnswer==='black'?'<b>Correcto.</b> Black Ball es el competidor perceptualmente más cercano a NOVA. Eso lo vuelve una referencia competitiva directa.':'<b>Revisa las distancias.</b> En un mapa perceptual, la cercanía entre puntos sugiere similitud en la forma como el mercado percibe las marcas.';f.style.display='block';lockOptions('mapQuestion');$('evaluateMap').textContent='Continuar';$('evaluateMap').onclick=next;}
+function selectOne(containerId,key){$(containerId).addEventListener('click',e=>{const el=e.target.closest('.option');if(!el)return;[...$(containerId).querySelectorAll('.option')].forEach(x=>x.classList.remove('selected'));el.classList.add('selected');state[key]=el.dataset[key];});}
+function evalSpace(){if(!state.space){toast('Selecciona una decisión.');return}state.scores.space=state.space==='validate'?100:state.space==='empty'?45:25;const f=$('spaceFeedback');f.className='feedback '+(state.scores.space===100?'good':'bad');f.innerHTML=state.space==='validate'?'<b>Lectura estratégica correcta.</b> El white space es una hipótesis de oportunidad, no una garantía. Debe validarse con demanda, capacidad y rentabilidad.':'<b>Esta decisión es riesgosa.</b> Un cuadrante vacío puede estar vacío precisamente porque el mercado no lo valora o porque es difícil sostenerlo.';f.style.display='block';lockOptions('spaceOptions');$('evaluateSpace').textContent='Continuar';$('evaluateSpace').onclick=next;}
+function renderBranding(){$('brandingGroups').innerHTML=brandingConfig.map(g=>`<div class="card"><div class="kicker">${g.title}</div><div style="margin-top:10px" data-group="${g.key}">${g.opts.map(o=>`<div class="option" data-value="${o[0]}" style="margin-top:8px"><p>${o[1]}</p></div>`).join('')}</div></div>`).join('');$('brandingGroups').addEventListener('click',e=>{const el=e.target.closest('.option');if(!el)return;const group=el.parentElement.dataset.group;[...el.parentElement.querySelectorAll('.option')].forEach(x=>x.classList.remove('selected'));el.classList.add('selected');state.branding[group]=el.dataset.value;});}
+function evalBranding(){if(Object.keys(state.branding).length!==3){toast('Toma una decisión en cada categoría.');return}let score=0;if(state.branding.identidad==='premium')score+=34;if(state.branding.tono==='expert')score+=33;if(state.branding.experience==='personal')score+=33;state.scores.branding=score;const f=$('brandingFeedback');f.className='feedback '+(score>=90?'good':score>=60?'warn':'bad');f.innerHTML=score>=90?'<b>Coherencia alta.</b> Tus señales de identidad, tono y experiencia apoyan una promesa profesional-premium.':'<b>La señal de marca queda mezclada.</b> Una marca premium pierde credibilidad cuando comunica masividad, descuentos permanentes o una experiencia básica.';f.style.display='block';[...$('brandingGroups').querySelectorAll('.option')].forEach(x=>x.style.pointerEvents='none');$('evaluateBranding').textContent='Continuar';$('evaluateBranding').onclick=next;}
+function renderCoherence(){const rows=[['Precio percibido',88],['Calidad de mesas',92],['Servicio',54],['Instalaciones',61],['Experiencia social',67]];$('coherenceRows').innerHTML=rows.map(r=>`<div class="scoreline"><b>${r[0]}</b><div class="bar"><span style="width:${r[1]}%"></span></div><span>${r[1]}%</span></div>`).join('');}
+function evalCoherence(){if(!state.coherence){toast('Selecciona la interpretación más coherente.');return}state.scores.coherence=state.coherence==='overpriced'?100:state.coherence==='premium'?50:25;const f=$('coherenceFeedback');f.className='feedback '+(state.scores.coherence===100?'good':'warn');f.innerHTML=state.coherence==='overpriced'?'<b>Diagnóstico correcto.</b> NOVA tiene producto fuerte, pero aún existe una brecha entre el posicionamiento deseado y la experiencia entregada.':'<b>La evidencia no sostiene completamente esa conclusión.</b> El precio y el producto son altos, pero servicio e instalaciones todavía debilitan la percepción premium.';f.style.display='block';lockOptions('coherenceOptions');$('evaluateCoherence').textContent='Ver mi feedback';$('evaluateCoherence').onclick=next;}
+function buildFinalFeedback(){const s=state.scores;const final=Math.round(s.variables*.18+s.axes*.17+s.map*.16+s.space*.15+s.branding*.18+s.coherence*.16);state.final=final;const level=final>=90?'Brand Positioning Expert':final>=78?'Brand Strategist':final>=65?'Market Analyst':'Explorer';state.level=level;$('finalScore').textContent=final+'/100';$('levelText').textContent=level;$('studentLevel').textContent=level;const labels={variables:'Selección de variables',axes:'Elección de ejes',map:'Lectura del mapa',space:'Oportunidad',branding:'Coherencia de branding',coherence:'Diagnóstico final'};$('scoreBreakdown').innerHTML=Object.entries(s).map(([k,v])=>`<div class="scoreline"><b>${labels[k]}</b><div class="bar"><span style="width:${v}%"></span></div><span>${v}%</span></div>`).join('');
+const good=[],improve=[];if(s.variables>=80)good.push('<b>Variables:</b> priorizaste factores conectados con la decisión y la percepción del cliente.');else improve.push('<b>Variables:</b> separa información interna de atributos que realmente permiten comparar marcas.');if(s.axes>=90)good.push('<b>Ejes:</b> elegiste dimensiones diferentes y estratégicamente útiles.');else improve.push('<b>Ejes:</b> busca dimensiones relevantes y no redundantes.');if(s.map>=90)good.push('<b>Mapa:</b> identificaste correctamente al competidor perceptualmente más cercano.');else improve.push('<b>Mapa:</b> interpreta cercanía como similitud perceptual; no solo mires quién tiene la cifra más alta.');if(s.space>=90)good.push('<b>White space:</b> entendiste que primero debe validarse la demanda.');else improve.push('<b>White space:</b> un espacio vacío no equivale automáticamente a oportunidad.');if(s.branding>=90)good.push('<b>Branding:</b> construiste señales consistentes con una propuesta profesional-premium.');else improve.push('<b>Branding:</b> revisa si identidad, tono y experiencia cuentan la misma historia.');if(s.coherence>=90)good.push('<b>Diagnóstico:</b> detectaste la brecha entre promesa premium y experiencia real.');else improve.push('<b>Diagnóstico:</b> no confundas precio alto con posicionamiento premium consolidado.');$('goodFeedback').innerHTML=(good.length?good:['<b>Fortaleza inicial:</b> completaste el proceso y generaste evidencia para revisar tus decisiones.']).map(x=>`<div>${x}</div>`).join('');$('improveFeedback').innerHTML=(improve.length?improve:['<b>Siguiente nivel:</b> profundiza con investigación real de consumidores y competidores.']).map(x=>`<div>${x}</div>`).join('');$('realFeedback').innerHTML=[
+ '<b>Branding:</b> es el sistema de señales que la empresa diseña: identidad, tono, experiencia y expresión de marca.',
+ '<b>Posicionamiento:</b> es el lugar que la marca termina ocupando en la mente del consumidor frente a alternativas.',
+ '<b>Mapa perceptual:</b> representa percepciones comparadas sobre dos dimensiones relevantes; no es una lista de características internas.',
+ '<b>Premium:</b> no se demuestra con un logo o un precio. Debe sostenerse en producto, servicio, experiencia y consistencia.'
+].map(x=>`<div>${x}</div>`).join('');}
+function buildCertificate(){$('certName').textContent=state.name;$('certScore').textContent=state.final+'/100';$('certLevel').textContent=state.level;const initials=state.name.split(' ').map(x=>x[0]).join('').slice(0,4);const code='BPL-'+new Date().getFullYear()+'-'+initials+'-'+String(Math.floor(1000+Math.random()*9000));$('certCode').textContent=code;$('certDate').textContent='Fecha de emisión: '+new Date().toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});}
+function downloadCertificate(){if(window.html2pdf){html2pdf().set({margin:.3,filename:'certificado_brand_positioning_lab.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2},jsPDF:{unit:'in',format:'letter',orientation:'landscape'}}).from($('certificate')).save()}else{window.print()}}
+$('startBtn').addEventListener('click',start);document.querySelectorAll('.backBtn').forEach(b=>b.addEventListener('click',back));document.querySelectorAll('.nextBtn').forEach(b=>b.addEventListener('click',next));$('evaluateVariables').addEventListener('click',evalVariables);$('evaluateAxes').addEventListener('click',evalAxes);$('evaluateMap').addEventListener('click',evalMap);$('evaluateSpace').addEventListener('click',evalSpace);$('evaluateBranding').addEventListener('click',evalBranding);$('evaluateCoherence').addEventListener('click',evalCoherence);$('goCertificate').addEventListener('click',next);$('downloadCertificate').addEventListener('click',downloadCertificate);
+renderVariables();renderAxes();renderMapQuestion();renderBranding();renderCoherence();selectOne('spaceOptions','space');selectOne('coherenceOptions','coherence');renderSteps();showScreen(0);
+})();
+</script>
+</body>
+</html>
